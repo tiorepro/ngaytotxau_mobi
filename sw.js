@@ -1,6 +1,6 @@
 /* Service worker — Xem Ngày Tốt Xấu (TIEN.TQN)
    Khi sửa index.html hoặc file dữ liệu .js: đổi v1 -> v2, v3... để máy đã cài nhận bản mới. */
-const CACHE = 'ngay-tot-xau-v6';
+const CACHE = 'ngay-tot-xau-v7';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './truc_info.js', './bat_tu_info.js', './can_chi_xung_data.js', './dong_cong_data.js',
