@@ -1131,7 +1131,7 @@
                     <label>8. XUNG CAN CHI NGÀY (GIỜ):</label>
                     <select id="filter-gio-xung-ngay">
                         <option value="">-- Tất cả --</option>
-                        <option value="no">Can Chi Giờ không xung Can Chi Ngày</option>
+                        <option value="no">Tránh giờ xung ngày (cả 3 mức: nặng, vừa, nhẹ)</option>
                     </select>
                 </div>
 
@@ -1211,7 +1211,7 @@ const HOANG_DAO_START_HOUR={"Dần":"Tý","Thân":"Tý","Mão":"Dần","Dậu":"
 const TIET_KHI_MONTH_MAP={"Lập xuân":"1","Vũ thủy":"1","Kinh trập":"2","Xuân phân":"2","Thanh minh":"3","Cốc vũ":"3","Lập hạ":"4","Tiểu mãn":"4","Mang chủng":"5","Hạ chí":"5","Tiểu thử":"6","Đại thử":"6","Lập thu":"7","Xử thử":"7","Bạch lộ":"8","Thu phân":"8","Hàn lộ":"9","Sương giáng":"9","Lập đông":"10","Tiểu tuyết":"10","Đại tuyết":"11","Đông chí":"11","Tiểu hàn":"12","Đại hàn":"12"};
 const TIET_KHI_MONTH_CHI={"1":"Dần","2":"Mão","3":"Thìn","4":"Tị","5":"Ngọ","6":"Mùi","7":"Thân","8":"Dậu","9":"Tuất","10":"Hợi","11":"Tý","12":"Sửu"};
 const GOOD_LVDT_QUE=new Set(["Sinh - Đại An","Sinh - Tiểu Cát","Đỗ - Tiểu Cát","Đỗ - Đại An","Đỗ - Tốc Hỷ","Khai - Đại An","Khai - Tốc Hỷ","Khai - Tiểu Cát","Cảnh - Tiểu Cát","Cảnh - Đại An","Cảnh - Tốc Hỷ","Kinh - Đại An","Kinh - Tốc Hỷ","Hưu - Tiểu Cát","Hưu - Đại An","Thương - Tốc Hỷ","Thương - Tiểu Cát","Thương - Đại An"]);
-const GOOD_MAIHOA_QUE=new Set(["Gia Nhân_Tiệm","Tiệm_Gia Nhân","Đại Hữu_Đỉnh","Đỉnh_Đại Hữu","Đại Hữu_Thuần Kiền","Thuần Kiền_Đại Hữu","Hàm_Tụy","Thái_Lâm","Lâm_Thái","Bí_Gia Nhân","Gia Nhân_Ích","Thái_Nhu","Thuần Kiền_Cấu","Cấu_Thuần Kiền","Sư_Thuần Khôn","Thuần Khôn_Sư","Trung Phu_Ích","Trung Phu_Lý","Lý_Trung Phu","Thuần Kiền_Lý","Lý_Thuần Kiền","Sư_Giải","Giải_Sư","Thái_Thăng","Hoán_Quan","Quan_Hoán","Cách_Phong","Phong_Cách","Cách_Hàm","Hàm_Cách","Độn_Đồng Nhân","Đại Hữu_Khuê","Đại Tráng_Hằng","Phong_Thuần Chấn","Bí_Di","Tụy_Tỷ","Dự_Tấn","Tấn_Dự","Tùy_Thuần Đoài","Cấu_Đỉnh","Đỉnh_Cấu"]);
+const GOOD_MAIHOA_QUE=new Set(["Gia Nhân_Tiệm","Tiệm_Gia Nhân","Đại Hữu_Đỉnh","Đỉnh_Đại Hữu","Đại Hữu_Thuần Kiền","Thuần Kiền_Đại Hữu","Hàm_Tụy","Thái_Lâm","Lâm_Thái","Bí_Gia Nhân","Gia Nhân_Ích","Thái_Nhu","Thuần Kiền_Cấu","Cấu_Thuần Kiền","Sư_Thuần Khôn","Thuần Khôn_Sư","Trung Phu_Ích","Trung Phu_Lý","Lý_Trung Phu","Thuần Kiền_Lý","Lý_Thuần Kiền","Sư_Giải","Giải_Sư","Thái_Thăng","Hoán_Quan","Quan_Hoán","Cách_Phong","Phong_Cách","Cách_Hàm","Hàm_Cách","Độn_Đồng Nhân","Đại Hữu_Khuê","Đại Tráng_Hằng","Phong_Thuần Chấn","Bí_Di","Tụy_Tỷ","Dự_Tấn","Tấn_Dự","Tùy_Thuần Đoài","Cấu_Đỉnh","Đỉnh_Cấu","Ích_Gia Nhân","Tỷ_Tụy","Đỉnh_Hằng","Hằng_Đỉnh","Thăng_Hằng","Hằng_Thăng"]);
 const NGU_HANH_CAN={"Giáp":"Mộc","Ất":"Mộc","Bính":"Hỏa","Đinh":"Hỏa","Mậu":"Thổ","Kỷ":"Thổ","Canh":"Kim","Tân":"Kim","Nhâm":"Thủy","Quý":"Thủy"};
 const NGU_HANH_CHI={"Tý":"Thủy","Sửu":"Thổ","Dần":"Mộc","Mão":"Mộc","Thìn":"Thổ","Tị":"Hỏa","Ngọ":"Hỏa","Mùi":"Thổ","Thân":"Kim","Dậu":"Kim","Tuất":"Thổ","Hợi":"Thủy"};
 const NGU_HANH_RELATION={"Kim":{sinh:"Thủy",khac:"Mộc"},"Thủy":{sinh:"Mộc",khac:"Hỏa"},"Mộc":{sinh:"Hỏa",khac:"Thổ"},"Hỏa":{sinh:"Thổ",khac:"Kim"},"Thổ":{sinh:"Kim",khac:"Thủy"}};
@@ -1559,6 +1559,7 @@ async function calculateYearDataset(){
             const mh=calculateMaiHoa(normH,di.lunarDay,di.lunarMonth,di.lunarYear);
             const mhk=`${mh.mainGuaName}_${mh.changedGuaName}`;
             const hd=getHoangDao(dChi,hChi);
+            const tmd=hd.name==='Tư Mệnh'&&['Dậu','Tuất','Hợi','Tý','Sửu'].includes(hChi);   // 25/12/2026: Tư Mệnh từ giờ Dậu tới giờ Sửu không tính sao Hoàng Đạo (Tam Liêu Đại Thông Thư)
             const itc=(GIO_THIEN_CAU[di.lunarMonth]?.[dChi]===hChi);
             const isc=GIO_SAT_CHU[di.lunarMonth]===hChi;
             const iso=GIO_THO_TU[dChi]===hChi;
@@ -1567,7 +1568,7 @@ async function calculateYearDataset(){
             const img=GOOD_MAIHOA_QUE.has(mhk);
             const ixt = (typeof CAN_CHI_XUNG_DATA !== 'undefined' && CAN_CHI_XUNG_DATA[hcc] && CAN_CHI_XUNG_DATA[hcc].includes(bcc));
             const ixm = ixt ? 3 : xkLevel(hcc, bcc);   // v1.21.3: giờ xung tuổi 3 mức (3 nặng · 2 vừa · 1 nhẹ), cùng hàm với ngày
-            const ixg = (typeof CAN_CHI_XUNG_DATA !== 'undefined' && CAN_CHI_XUNG_DATA[hcc] && CAN_CHI_XUNG_DATA[hcc].includes(di.dayCanChi));
+            const ixgm = xkLevel(hcc, di.dayCanChi), ixg = ixgm > 0;   // 25/12/2026: giờ xung ngày cũng xét 3 mức (3 nặng · 2 vừa · 1 nhẹ), cùng bảng với xung tuổi; chỉ xung chi mà nạp âm không khắc thì không tính
 
             const khacList = [];
             const hi = CHI_TO_INDEX[hChi] + 1; 
@@ -1600,7 +1601,7 @@ async function calculateYearDataset(){
                 });
             }
 
-            hD.push({index:j,hourNumber:normH,hourStart:hourStartStr,hourEnd:hourEndStr,hourChi:hChi,hourCanChi:hcc,lvdt:lvq,isLvdtGood:ilg,maiHoa:`${mh.mainGuaName} - ${mh.changedGuaName}`,isMaiHoaGood:img,hoangDaoName:hd.name,hoangDaoType:hd.type,isThienCau:itc,isSatChu:isc,isThoTu:iso,quyNhan:qn,isXungTuoi:ixm>0,xungMuc:ixm,isXungNgay:ixg,isGood:hd.type==="Hoàng Đạo"&&!isc&&!iso&&!itc&&ixm===0&&!ixg, khacList: khacList});
+            hD.push({index:j,hourNumber:normH,hourStart:hourStartStr,hourEnd:hourEndStr,hourChi:hChi,hourCanChi:hcc,lvdt:lvq,isLvdtGood:ilg,maiHoa:`${mh.mainGuaName} - ${mh.changedGuaName}`,isMaiHoaGood:img,hoangDaoName:hd.name,hoangDaoType:hd.type,tuMenhDem:tmd,isThienCau:itc,isSatChu:isc,isThoTu:iso,quyNhan:qn,isXungTuoi:ixm>0,xungMuc:ixm,isXungNgay:ixg,xungNgayMuc:ixgm,isGood:hd.type==="Hoàng Đạo"&&!tmd&&!isc&&!iso&&!itc&&ixm===0&&!ixg, khacList: khacList});
         }
         ALL_DAYS_DATA.push({jdn,solarStr:`${String(di.solarDay).padStart(2,'0')}/${String(di.solarMonth).padStart(2,'0')}/${di.solarYear}`,lunarStr:`${di.lunarDay}/${di.lunarMonth}${di.lunarLeap?' (nhuận)':''}/${di.lunarYear}`,lunarDay:di.lunarDay,lunarMonth:di.lunarMonth,dayCanChi:di.dayCanChi,monthCanChi:di.monthCanChi,tietKhi:di.tietKhi,tietKhiMonth:tkm,solarNoon:sn,dayOfWeek:NGAY_TRONG_TUAN[(jdn+1)%7],isTamNuong:itn,isDaiNguyetKy:idk,finalNguyetTanStr:fnt,isKyDongTho:ikdt,kyCuoiHoiInfo:kci,trucName:tn,trucDetail:td,dongCongDetail:dcd,dongCong2Text:dc2,batuName:btn,batuDetail:bd,hoangDaoInfo:hdi,saoTotList:stl,saoXauList:sxl,kttsInfo:ki,tadbInfo:tdb.info,tadbGiai:tdb.giai,tamDaiInfo:tdi,tcDcNgay:tcdn,isConflictedWithBirthYear:icb,xungMuc:(icb?3:xkLevel(di.dayCanChi,bcc)),nhNgayChu:nhc,chiNgayChu:cnc,taiThan:tt,hyThan:ht,hacThan:ha,optColor:optColor,hoursData:hD});
     }
@@ -1792,7 +1793,7 @@ let hrsHtml='';
                         <input type="checkbox" class="hour-check-input" ${ihc?'checked':''} onchange="toggleSelectHour(${day.jdn},'${h.hourChi}',this.checked)">
                         <span>Giờ ${h.hourCanChi} (${hrSpan(h.hourStart,h.hourEnd)})</span>
                     </div>
-                    <span class="tag ${h.hoangDaoType==='Hoàng Đạo'?'good':'bad'}">${h.hoangDaoName} (${h.hoangDaoType})</span>
+                    <span class="tag ${h.hoangDaoType==='Hoàng Đạo'&&!h.tuMenhDem?'good':'bad'}">${h.hoangDaoName} (${h.hoangDaoType}${h.tuMenhDem?', ban đêm không tính tốt':''})</span>
                 </div>
                 <div class="hour-detail-line"><strong>LVĐT:</strong> ${h.lvdt} ${h.isLvdtGood?'⭐':''} | <strong>Mai Hoa:</strong> ${h.maiHoa} ${h.isMaiHoaGood?'⭐':''}</div>
                 <div class="hour-detail-line">
@@ -1800,7 +1801,7 @@ let hrsHtml='';
                     ${h.isThoTu?'<span class="tag bad">Thọ tử</span> ':''}
                     ${h.isThienCau?'<span class="tag bad">Thiên cẩu</span> ':''}
                     ${h.isXungTuoi?`<span class="tag bad">Xung tuổi (${h.xungMuc===3?'nặng':(h.xungMuc===2?'vừa':'nhẹ')})</span> `:''}
-                    ${h.isXungNgay?'<span class="tag bad">Xung ngày</span> ':''}
+                    ${h.isXungNgay?`<span class="tag bad">Xung ngày (${h.xungNgayMuc===3?'nặng':(h.xungNgayMuc===2?'vừa':'nhẹ')})</span> `:''}
                     ${h.quyNhan?`<span class="tag good">Quý nhân (${h.quyNhan})</span>`:''}
                 </div>
                 ${khacHtml}
