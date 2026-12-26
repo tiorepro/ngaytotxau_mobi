@@ -1,4 +1,4 @@
-/* Chọn giờ theo việc: tách từ bot xem ngày 1.30.0, chế độ Tiêu chuẩn. Bot đổi luật thì phải dựng lại tệp này.
+/* Chọn giờ theo việc: tách từ bot xem ngày 1.30.2, chế độ Tiêu chuẩn. Bot đổi luật thì phải dựng lại tệp này.
    Nguồn: kiến thức và kinh nghiệm của Thầy; quẻ Lạc Việt theo Lạc Việt Độn Toán, Nguyễn Vũ Tuấn Anh (Thiên Sứ). */
 var GioTheoViec = (function () {
 var GTV = {
@@ -7,6 +7,7 @@ var GTV = {
   ten: {"cuoi_hoi":"cưới hỏi","dong_tho":"động thổ, xây nhà","do_mai":"đổ mái, cất nóc","sua_nha":"sửa nhà","nhap_trach":"nhập trạch","khai_truong":"khai trương","xuat_hanh":"xuất hành","ky_ket":"ký kết, giao dịch","cau_tai":"cầu tài, thu tiền","cho_vay":"cho vay, giải ngân","mua_ban":"mua bán nhà đất, xe","nham_chuc":"nhậm chức, công danh","thi_cu":"thi cử, nhập học","an_tang":"an táng","sua_mo":"sửa mộ, xây mộ","cung_te":"cúng tế, cầu phúc","chua_benh":"chữa bệnh","gieo_trong":"gieo trồng, chăn nuôi","kien_tung":"kiện tụng, tranh chấp","di_thuyen":"đi thuyền","tro_cua":"trổ cửa","dao_gieng":"đào giếng, thủy lợi","thua_ke":"chia tài sản","lam_ruou":"làm rượu, lò gốm","dong_giuong":"đóng giường","nhan_nguoi":"tuyển người","dq_cau_tu":"cầu tự","dq_sinh_con":"sinh con","dq_hoi_cho":"hội chợ, đấu giá","dq_thuy_phap":"thủy pháp","dq_tai_nhanh":"tài lộc nhanh","dq_chuyen_bep":"dời bếp","chung":"việc chung"},
   bo: {"cuoi_hoi":["Thương Tiểu Cát"]},
   mo: {"xuat_hanh":["Khai Xích Khẩu"],"khai_truong":["Khai Xích Khẩu"],"ky_ket":["Khai Xích Khẩu"],"dq_hoi_cho":["Khai Xích Khẩu"],"cau_tai":["Sinh Xích Khẩu"],"cung_te":["Khai Vô Vong"],"sua_nha":["Sinh Vô Vong"]},
+  loai5: {"dq_chuyen_bep":["Sinh Vô Vong"]},   // v1.30.2 (Thầy chọn 26/12/2026): quẻ này chỉ cho sửa chữa nhà cửa, dời bếp gặp thì loại giờ
   sauLv: {"cuoi_hoi":["Thương Đại An","Kinh Tốc Hỷ"]},
   sauDao: {"dong_tho":["Câu Trận"],"do_mai":["Câu Trận"],"nhap_trach":["Chu Tước"],"khai_truong":["Chu Tước"],"xuat_hanh":["Câu Trận"],"an_tang":["Bạch Hổ","Câu Trận"],"sua_mo":["Bạch Hổ","Câu Trận"],"kien_tung":["Thiên Hình","Chu Tước","Huyền Vũ"],"dq_hoi_cho":["Chu Tước"],"dq_chuyen_bep":["Ngọc Đường"]},
   them: ["Ích_Gia Nhân","Tỷ_Tụy","Đỉnh_Hằng","Hằng_Đỉnh","Thăng_Hằng","Hằng_Thăng"],
@@ -26,11 +27,11 @@ function GTV_mhTen_(s) { return String(s || '').replace(' - ', '_'); }
 function GTV_diem_(k, ten, viec) { var x = GTV_bang_(k)[ten]; return !x ? 0 : (viec in x.v ? x.v[viec] : x.nen); }
 function GTV_co_(o, viec, ten) { var l = o[viec] || (GTV.con[viec] && o[GTV.con[viec]]) || []; return l.indexOf(ten) >= 0; }
 function GTV_qua_(viec, lvdt, tot18) { var q = GTV_lvTen_(lvdt); return (!!tot18 && !GTV_co_(GTV.bo, viec, q)) || (GTV.mo[viec] || []).indexOf(q) >= 0; }
-function GTV_tinh_(viec, h) {
+function GTV_tinh_(viec, h, gv) {
   var q = GTV_lvTen_(h.lvdt), ten = GTV.ten[viec] || '', ly = '';
   if (GTV_co_(GTV.sauDao, viec, h.hdName)) ly = 'giờ ' + h.hdName + ', kiêng ' + ten;
   else if (GTV_co_(GTV.sauLv, viec, q)) ly = 'giờ ' + h.lvdt + ', kém hợp ' + ten;
-  return { sau: ly, k: [GTV_diem_('lv', q, viec), h.quyNhan ? GTV_diem_('qn', String(h.quyNhan).trim(), viec) : 0, h.mai ? GTV_diem_('mh', GTV_mhTen_(h.maiHoa), viec) : 0,
+  return { sau: ly, k: [gv >= 5 && (GTV.loai5[viec] || []).indexOf(q) >= 0 ? -2 : GTV_diem_('lv', q, viec), h.quyNhan ? GTV_diem_('qn', String(h.quyNhan).trim(), viec) : 0, h.mai ? GTV_diem_('mh', GTV_mhTen_(h.maiHoa), viec) : 0,
     h.hdName === 'Tư Mệnh' ? (h.hd ? 3 : -1) : GTV_diem_('dao', h.hdName, viec)] };
 }
 function GTV_kieng_(viec, h, on) {
@@ -40,10 +41,10 @@ function GTV_kieng_(viec, h, on) {
   if (on('42') && h.qn && K('qn', String(h.quyNhan).trim())) ly.push(h.quyNhan + ' kiêng ' + ten);
   return ly;
 }
-function GTV_tieuChuan_(viec, all, on) {
+function GTV_tieuChuan_(viec, all, on, gv) {
   var tatHet = !on('39') && !on('40') && !on('42');
   all.forEach(function (h) {
-    var k = GTV_tinh_(viec, h).k, pp = [], ly = GTV_kieng_(viec, h, on);
+    var k = GTV_tinh_(viec, h, gv).k, pp = [], ly = GTV_kieng_(viec, h, on);
     if (on('39') && !h.lv && k[0] < 0) ly.unshift('quẻ Lạc Việt xấu');
     if (on('39') && (h.lv || k[0] >= 3)) pp.push('Lạc Việt');
     if (on('40') && h.mai && k[2] > 0) pp.push('Mai Hoa');
@@ -57,7 +58,7 @@ function xet(viec, h) {                                          // h: giờ c�
   if (h.isXungTuoi) fail.push('xung tuổi'); if (h.isXungNgay) fail.push('xung ngày');
   if (h.isSatChu) fail.push('Sát chủ'); if (h.isThoTu) fail.push('Thọ tử'); if (h.isThienCau) fail.push('Thiên Cẩu');
   var x = { fail: fail, lvdt: h.lvdt, maiHoa: h.maiHoa, quyNhan: h.quyNhan || '', hdName: h.hoangDaoName, lv: GTV_qua_(viec, h.lvdt, h.isLvdtGood), mai: !!h.isMaiHoaGood, hd: h.hoangDaoType === 'Hoàng Đạo' && !h.tuMenhDem, qn: !!h.quyNhan };
-  GTV_tieuChuan_(viec, [x], function () { return true; });
+  GTV_tieuChuan_(viec, [x], function () { return true; }, 5);
   return { dat: x.pass, nho: x.pp || [], loai: fail.concat(x.kieng), sau: x.pass && GTV_co_(GTV.sauLv, viec, GTV_lvTen_(x.lvdt)) ? 'kém hợp ' + GTV.ten[viec] : '' };
 }
 return { xet: xet, viec: GTV.v.map(function (v) { return [v, GTV.ten[v]]; }) };
