@@ -1,10 +1,10 @@
 /* Service worker — Xem Ngày Tốt Xấu (TIEN.TQN)
    Khi sửa index.html hoặc file dữ liệu .js: đổi v1 -> v2, v3... để máy đã cài nhận bản mới. */
-const CACHE = 'ngay-tot-xau-v10';
+const CACHE = 'ngay-tot-xau-v11';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './truc_info.js', './bat_tu_info.js', './can_chi_xung_data.js', './dong_cong_data.js',
-  './dong_cong_2_data.js', './du_lieu_sao.js', './du_lieu_sao_xau.js', './quy_nhan_data.js',
+  './dong_cong_2_data.js', './du_lieu_sao.js', './du_lieu_sao_xau.js', './quy_nhan_data.js', './gio_theo_viec.js',
   './GHICHU.js', './GHICHUCHOKHACH.js', './antrien.png',
   './icon-192.png', './icon-512.png', './maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png'

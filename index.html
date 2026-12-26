@@ -1086,6 +1086,11 @@
                     </div>
                 </div>
                 <div class="filter-field" style="margin-top:8px;">
+                    <label>CHỌN GIỜ THEO VIỆC (giống bot, chế độ Tiêu chuẩn):</label>
+                    <select id="filter-gio-viec" title="Loại giờ xấu trước, rồi chọn giờ đạt ít nhất một trong Lạc Việt, Mai Hoa, Quý Nhân"><option value="">-- Không dùng --</option></select>
+                    <div style="font-size:10.5px;color:#888;margin-top:2px;">Loại giờ xung tuổi, xung ngày, Sát chủ, Thọ tử, Thiên Cẩu, giờ có quẻ Lạc Việt xấu, giờ có đạo kiêng đúng việc. Giờ còn lại phải đạt ít nhất một trong ba: Lạc Việt, Mai Hoa, Quý Nhân. Đã dùng ô này thì các ô ở dưới chỉ để lọc thêm.</div>
+                </div>
+                <div class="filter-field" style="margin-top:8px;">
                     <label>2. HOÀNG ĐẠO / HẮC ĐẠO:</label>
                     <select id="filter-gio-hoang-dao">
                         <option value="">-- Tất cả --</option>
@@ -1188,6 +1193,8 @@
 <script src="du_lieu_sao.js"></script>
 <script src="du_lieu_sao_xau.js"></script>
 <script src="quy_nhan_data.js"></script>
+<script src="gio_theo_viec.js"></script>
+<script>GioTheoViec.viec.slice().sort((a,b)=>(a[0]==='chung'?-1:b[0]==='chung'?1:0)).forEach(v=>document.getElementById('filter-gio-viec').add(new Option(v[1].charAt(0).toUpperCase()+v[1].slice(1),v[0])));</script>
 <script src="GHICHU.js"></script>
 <script src="GHICHUCHOKHACH.js"></script>
 
@@ -1640,7 +1647,8 @@ function applyAdvancedFilter(){
     const fgxt=document.getElementById('filter-gio-xung-tuoi').value;
     const fxg=document.getElementById('filter-gio-xung-ngay').value;
     const fgst=document.getElementById('filter-gio-sat-tho').value;
-    const hasHFilter=cHr.length>0||fghd||fglv||fgmh||fgtc||fgqn||fgxt||fxg||fgst;
+    const fgv=document.getElementById('filter-gio-viec').value;
+    const hasHFilter=cHr.length>0||fghd||fglv||fgmh||fgtc||fgqn||fgxt||fxg||fgst||fgv;
     FILTERED_DAYS_DATA=ALL_DAYS_DATA.filter(day=>{
         if(fm.length>0&&!fm.includes(day.lunarMonth.toString()))return false;
         if(fdw.length>0&&!fdw.includes(day.dayOfWeek))return false;
@@ -1679,6 +1687,7 @@ if(fkch==='Yes'&&day.kyCuoiHoiInfo==='No')return false;
                 if(fgxt==='no'&&h.isXungTuoi)return false;
                 if(fxg==='no'&&h.isXungNgay)return false;
                 if(fgst==='no'&&(h.isSatChu||h.isThoTu))return false;
+                if(fgv&&!GioTheoViec.xet(fgv,h).dat)return false;
                 return true;
             });
             if(!ok)return false;
@@ -1739,7 +1748,8 @@ function renderDayCards(days){
     const fgxt=document.getElementById('filter-gio-xung-tuoi').value;
     const fxg=document.getElementById('filter-gio-xung-ngay').value;
     const fgst=document.getElementById('filter-gio-sat-tho').value;
-    const hasHFilter=cHr.length>0||fghd||fglv||fgmh||fgtc||fgqn||fgxt||fxg||fgst;
+    const fgv=document.getElementById('filter-gio-viec').value;
+    const hasHFilter=cHr.length>0||fghd||fglv||fgmh||fgtc||fgqn||fgxt||fxg||fgst||fgv;
     cnt.innerText=`Tìm thấy: ${days.length} ngày phù hợp`;
     if(badge){badge.textContent=days.length;badge.style.display=days.length>0?'block':'none';}
     list.innerHTML='';
@@ -1760,6 +1770,7 @@ function renderDayCards(days){
                 if(fgxt==='no'&&h.isXungTuoi)return false;
                 if(fxg==='no'&&h.isXungNgay)return false;
                 if(fgst==='no'&&(h.isSatChu||h.isThoTu))return false;
+                if(fgv&&!GioTheoViec.xet(fgv,h).dat)return false;
                 return true;
             });
         }
@@ -1804,6 +1815,7 @@ let hrsHtml='';
                     ${h.isXungNgay?`<span class="tag bad">Xung ngày (${h.xungNgayMuc===3?'nặng':(h.xungNgayMuc===2?'vừa':'nhẹ')})</span> `:''}
                     ${h.quyNhan?`<span class="tag good">Quý nhân (${h.quyNhan})</span>`:''}
                 </div>
+                ${fgv?(x=>`<div class="hour-detail-line"><strong>Tốt nhờ:</strong> ${x.nho.join(', ')}${x.sau?` | <em>Nên để sau: ${x.sau}</em>`:''}</div>`)(GioTheoViec.xet(fgv,h)):''}
                 ${khacHtml}
             </div>`;
         });
