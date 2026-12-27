@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Ngày Tốt Xấu">
-    <!-- Số phiên bản: chỉ sửa ở dòng dưới. content = bản web (trùng số bộ nhớ đệm trong sw.js: 1.16.1 là v16-1), data-bot = bản bot có cùng luật giờ -->
-    <meta name="version" content="1.16.1" data-bot="1.34.0">
+    <!-- Số phiên bản: chỉ sửa ở dòng dưới. content = bản web (trùng số bộ nhớ đệm trong sw.js: 1.16.2 là v16-2), data-bot = bản bot có cùng luật giờ -->
+    <meta name="version" content="1.16.2" data-bot="1.34.0">
     <title>XEM NGÀY TỐT XẤU - TIEN.TQN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -663,11 +663,13 @@
         .kv b { display:block; margin-top:2px; font-size:15px; color:var(--dark); font-weight:700; }
         .dc-empty { display:none; }
 
+        @media (max-width:380px) { .app-header .slogan { font-size:11.5px; letter-spacing:.01em; } .app-header .slogan #ban-web { font-size:9.5px; } }
         @media (max-width:360px) {
             .dc-solar { font-size:19px; }
             .dc-badge { padding:5px 9px; font-size:12px; }
             .app-header h1 { font-size:16px; }
-            .app-header .slogan { font-size:11.5px; }
+            .app-header .slogan { font-size:11px; letter-spacing:0; }
+            .app-header .slogan #ban-web { margin-left:4px; font-size:9px; }
         }
         </style>
 </head>
@@ -721,7 +723,7 @@
         <img class="hd-seal" alt="Ấn triện TIEN.TQN" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAwFBMVEUAAAD05MH+8szx4r7+/rL////y4r7z4cHy4r7z6L7048Dz48Dx4b7/v7/z48Dz47755sXy4r7+/dLz5L7/qqry4sDz48H63bz//3/x3r6/v79/f3//883c3Lnw3rz/zMzw3sD/88312M//8cv/AACqqqrU1NT//wDMzJnMzMz/zJm/v3/MmZn/f3/ixqrx38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD9YCptAAAAQHRSTlMA/f76AwG6RpEXMctyBLJSE84HLQNxlAsCKQQCVQdLBS2PCrcBAwYBBQUFBAUCCUkAAAAAAAAAAAAAAAAAAAAAd6eJXwAADPVJREFUeNrtnQl7mzgTgBHDYVtYtoyNHTdN0qbb7u53/f9/9+ngkpBAgHzQZ6dJaiwheJnRPRJBsHgpPkliEVIkRA+0Rh4UQrvnEiGO5yvxKP/ms2AANEShTZAehMKe2AOCMHK5hGti4m4oA0iQVaD7FQY0WYrEeAmwX81+Y3gnPiQcILTFMqVIqPFC4Hx9sBzDMAN0DsJ+gFFPhA7HZxES3IoGKAFEC/EN+8VKoJP0A6AxAExd4BAtoZUpij9Z9Zi4TWyycZf0CWA3IaCGC7PfFf9M60fOlZOhsQqoAcADgSUNmirGqERrU7eyADzAhHqyDuEPl1hiQVeNhIwgEAAkhBUYdO2FQBrMsI5ZHijNieKxAEkICT8lI15un9Auzoo626BTeQwGE4KR1md9Jvx5a1+hE/VspqZMLNCzdJfOk91bJ4nd7ETV1DKjBqTkS2h95iaA0gLTaAGSGorRKuukQfTszz8KUlMewLIlsFQAFBYyJywFALql0DI1gJaaB8BaCi0CIGwa5atYrQcWogHomNDCAAwmtCiA0N4fWATARrY7SaKZEM/HCwCIg01xqjrgtOjVwHXblutg0hGLFcW24IsIjuqPukQX/nxNIcqlKxOSJT9p9QdIsayKjFuM0qHBOkDEGvKNpGkQx/2qfWXRXvMgtgenrzueioipy+uGRUpf025IuouGamLUrYnjYK2NWq561RMFq5B1vtgzuZqDTyIYM0sTMTuDnSz9Q4CNQ69o3TwVc2OuIlABtLGqMAv+HgBA/QC8y8wBTqYeZnhiAMQ8auYEgIYAUPjWo4MKgDgAZEYAoYFbAAAXqaK3YFuWKNftdXusorLP1ygeDQCV6ADyO0jqa/vQgCy2XgJ7Rvamgc54O+znAGBM2U9FcA7+YEH5a5qmotjgEXM+WvC6Lni7fAQA8IQxT75jQlgGVOE0mg4AiN9mXF0T4X1VjPASJRIRqThK2R0mVAB8UasjZm/b87YDkJR3FclbaABYaRE5dmioIwD7WUmCkJwv7+xpshCGXwJw1QgAuwaC8q4bgJCqACgLfo4FwNkXVwB+FZGT2YM61yVmAyCmOCTA12D3Wc7eSVnx+blyaqelAdIGYGEb9mmsBlba8LoVIIiPVyIIEGaa7gJUvVIBkKnVUSKO5FVaACuWndomlI03ITnJFzYDqnaA4D+/1rh8hkaAKskSoDtuK+PYTSgsRgLUbSFUD233AbDU5X3h0QDK4LWnTMyuSBsAmgyaEDszPrUAoAMAKkBTibQV4LEUarVGYTgTizN7NQCl2dcaqL6oBr/lAfVajHbmyFwBTiFvfKsaICsu37La1tCqEF/Jp0/5x6LIJAD4BZiiAUB6PdBcoooopSpj9PDHAnTyQHiSg9/HJmJ0EN8QWcaUg+MiITFN/GwaOFXnNhFj5faiRgMoeTwAmgPQY0KAErLqBwjBDWCPejLxzQB4c+TUA3AJXjCyzVLqfWILQBTkaJ4JzcjE7L6waWjRUhODWQPZLTVQAfyYa0Jlh+bOecBvJkYJDl8MALLzdVuAuCXTAQAepIFLQHifUsisLqXdhBLWMLslQMs9YUan3q6BZNcGABVAjgbMA2gPEdmGVdCcmhirXco2wAkjjwD2gS0I6Zy2ULs1qmkg9KIBGAAAPhAwXQOtUigs0t48AJMAhJdtPwAeD8C1ppdC7FkRsAOw1igZDfArqF1rPJsQIcH3TjGKEPSWQnhqRZb3AkzKxJiUFZlSDwDq1cCUiizaXn9uBwCmNKfDu7WFxLSOfwD0WwAUSwfw3hbiRX6xZIDFa8AOYKvI2t7rToO7j9MAWrgJgQ6wC5N6JDbR1tA8WZfSZkLgPj8AiJ5tAKwpeHxMJm6mMQdnaFpztJ2RORY7bjUlsgeUQmpbCBpzaeeB3KqBdmMuwQ8pRum8THz9er1e/7pyE6KoqwEWdGVRJjTmRMLX689rfuN6QIrVhKRMaY0Gbs3plt/oeAAWRvhsakJA7xNnWjAfhxwxNsqa7OUaS+EXdzMNqHNInVKoCQ7JuB4ZoNZKS3QzDWhOGd1itJl6y+gogM7ipoGmhLhEMgFA91fSAJo7SGAcgJO/ELSWYU3r0DgDaP1cAwCqZuqJcd2fCYC2J7qndGg6Lm8qgMEjrgGQpzcz9VTEEP2B7nLjIYB/ifVj7nkg5D4au28rXb7VlWAc5IbgXX0P5el8xrWcc8mKKsapUE8jDibkrIG4PeB2J7HXxDChGCViGS3XfGxYXHRpO+l2JVZ8fMsZ1+qm6hjqOYfIqUfmpoE/y9qrNt37+El7a0rUhXtI7uee7AcgZ5rcfg3eKp+mPJbGsr39krdD5KcxJ3OTg+PlPTOxCQAM/QHuhVKwf9X9l66vcXBeFatbS9FXjDrPkbUqFISarsYZwnuIL99p6ZTIavs/q9CzYYsID+uRb+v83TQHjABeVlR303KtB2DId5oXoHE/wGQCMOx5Ao4ANIRa/70LIPD50sriZ+Rrn5fhjWn6vdd3yDassiqagqYoinOrAI2D/xaFXgwlZHrJpKdWFLvqK/ZfL0C1MG54GdY9K4ARzh6VCfEfFWCrOKHrC6yuxhVT3iSK6wtE235nj2azlqUsRQRjp577BywCIDcvBjWY0JMuRVwn5oVwy1oMWlZNi1zRvdPd760AsZto8d1Pt50YdO5hisvZ0y8GVXf2KFe4KACX9WHvIIdDGf+HiF8fxofe09f7fT1QJJLZm1RwFUmuL4MaIHKDq47Tn8sWOTvRx2GtI1mX7Mppj+HTz+UMz4s83AcXQ58Yuc5SgtFr0QUgLQHeaXkYVY6/A5KrAPk8AJvT36DUGjhAS4vSc7lPqgktBiCXTpoBRPHiqUNjbsg3JgS6BgZO37hpgFbGNhEABnorKkBBHABgBADwbcPOd9QA3ikAMFcD3Zn6seNCu42UfCPHFummFhpSogJAtWq61kCWv+Qfm7bkm7TtAzCoAWT3WhwxsMXlVA6v1yJcOzUNIFUDrdMb2aMxALNH5o7vRy7nY7kQrjxmogJ8B7E0Rgc46vLv450BOjM0sVUDfJtBDSAPjtptfQmeF0A3ITADHBYDYNMALAQA4ZUB4Eewl7u7LACgyIwAX4sxFdlkgL0XE9o8LhPvb5cH7gMQYWXSY3kA6ztrYHP8W6vy3o82AO7M83QAe0OjQ07ymfoDAM8GAJSQZjsKuVl8tf/t/iEmBCM1oEwv8J1u66m5R+WBcCwASkxdJ5i1u81UANZmXolgdwC+aZml/7Z+BMA5LcYBdLYF73V4ur0J7ceWQvPnieGxpVBxyk66FP6XYd2uHlhb64G5feIGgFvp7ZoSBm+VvqYE3699vO80PE9biK8FJWM1gNFTAZzGAZxC7vHxRAD4bfU0JkQB3AHqCgNrCyDCx2XigvuCOQKEK3URUL1ZJH5gMUomdWi0eiAhu0fWA/77xNi4r0Sy6C6l3PLUAwB6BMDuU7ziywsAbrbg8wLg4L1ukGWZEPfZPh6PbbehYQAI72RC+AYaEHuU4u4uyH4ANPd7DDcyIfxhBniICXVEroBT58iUUQkWahted54n9rYAwqSBsDPN2pmpfzEArFUT+ujRQGjpUpKkA0CnmRAu6jkyLOKnTR6Qa0mNANAFWJsAiHuf+ERHA6z3++/7/Xt1yD6z49o7WXqlmPx34rMI+kOJeb6YFkBgyzQrgOPO370A91jBIV6WpwD8L/SWiV08tiacODDRvfFXCt1eAzkmSar4SrDCgo5cQ+PoOvel+ahY8yWeIbnoKqgaeBm5YepDX/GVGxyedmHX9RgcnD165WPzst/UPh0vyjqeObJz2hiDVQow1d3GtPah3WWIZW132yUo9a7NPdv3D0oTT+l1xnwBI0wW1yUogGZroBrqMAE8cBHQhGc2UwOIAlKeP8wBmCbz8gB01ToVYKrx6hqAGXlg+iss2LXX6/N6gpwPykj//jAulbP+mf2Jf3vnbzPA9BZA4CWVeTu+/g4a+AfgHwA7AEW6twpfArEcANCXoPDZmqUAvJk6NMlqSe9mBX2KSbSgFgJQDjh1TUgC+NkPgtc9t9tr4sX4blZEV2ghr7h+M69mpbwUyvy8D/w1/3j191Jx/fjUUw94khBPf6/7qBNvBCA7yHN3Y3DZq8IEAIjQ2ftDzNidgc7WQLLBxhsonWVHAIArIkx9Jp0NkkRuTqyJkDHjFNC39QdQLzotdzXwv7sIEbtZdTeNw+bLYJehlcICECd4tv3qO/MhcbHEWV/YJVJiAfhVZBjpiw69bEnjNUFzrpIm1ATBfcscpwSgL1J7eF2+I27as8bG6yZ0HEH9ktPBokD1F6Klm3iISOhvexqWXJqidoLDe98g00t/0Smx3pbcsrb45M763Ftf/E4Q01mEkKIgTYLs0Jo8STL5/sqCGMLSwnpX5LNYQOPzvT/4/6wdWYb3mOVtAAAAAElFTkSuQmCC">
         <div class="hd-titles">
             <h1>Xem Ngày Tốt Xấu</h1>
-            <div class="slogan">Đắc thiên khí, vạn sự an<span id="ban-web"></span></div>
+            <div class="slogan">Đắc Thiên Khí - Vạn Sự An<span id="ban-web"></span></div>
         </div>
     </div>
     <div class="header-actions">
