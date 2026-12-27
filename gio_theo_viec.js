@@ -1,5 +1,5 @@
-/* Chọn giờ theo việc: tách từ bot xem ngày 1.30.2, chế độ Tiêu chuẩn. Bot đổi luật thì phải dựng lại tệp này.
-   Nguồn: kiến thức và kinh nghiệm của Thầy; quẻ Lạc Việt theo Lạc Việt Độn Toán, Nguyễn Vũ Tuấn Anh (Thiên Sứ). */
+/* Chọn giờ theo việc: tách từ bot xem ngày 1.34.0, chế độ Tiêu chuẩn. Bot đổi luật thì phải dựng lại tệp này.
+   Nguồn: Từ kinh nghiệm và kiến thức riêng của Thầy; quẻ Lạc Việt theo Lạc Việt Độn Toán, Nguyễn Vũ Tuấn Anh (Thiên Sứ). */
 var GioTheoViec = (function () {
 var GTV = {
   v: ["cuoi_hoi","dong_tho","do_mai","sua_nha","nhap_trach","khai_truong","xuat_hanh","ky_ket","cau_tai","cho_vay","mua_ban","nham_chuc","thi_cu","an_tang","sua_mo","cung_te","chua_benh","gieo_trong","kien_tung","di_thuyen","tro_cua","dao_gieng","thua_ke","lam_ruou","dong_giuong","nhan_nguoi","dq_cau_tu","dq_sinh_con","dq_hoi_cho","dq_thuy_phap","dq_tai_nhanh","dq_chuyen_bep","chung"],
@@ -49,17 +49,24 @@ function GTV_tieuChuan_(viec, all, on, gv) {
     if (on('39') && (h.lv || k[0] >= 3)) pp.push('Lạc Việt');
     if (on('40') && h.mai && k[2] > 0) pp.push('Mai Hoa');
     if (on('42') && h.qn) pp.push('Quý Nhân');
-    h.kieng = ly; h.pass = !h.fail.length && !ly.length && (tatHet || pp.length > 0);
+    if (gv >= 10 && on('39') && !h.lv && k[0] >= 3) h.lvs = true;                   // v1.34.0: quẻ Lạc Việt đúng việc có sao
+    var sao = h.lv || h.lvs || (on('40') && h.mai) || (on('42') && h.qn);           // sao không tính Hoàng Đạo
+    h.kieng = ly; h.pass = !h.fail.length && !ly.length && (tatHet || (pp.length > 0 && (!(gv >= 10) || !!sao)));
     if (h.pass && pp.length) h.pp = pp;
   });
 }
-function xet(viec, h) {                                          // h: giờ của web. Trả { dat, nho, loai, sau }
+function gio(viec, h) {                                          // h: giờ của web, đổi sang giờ của bot rồi xét
   var fail = [];
   if (h.isXungTuoi) fail.push('xung tuổi'); if (h.isXungNgay) fail.push('xung ngày');
   if (h.isSatChu) fail.push('Sát chủ'); if (h.isThoTu) fail.push('Thọ tử'); if (h.isThienCau) fail.push('Thiên Cẩu');
   var x = { fail: fail, lvdt: h.lvdt, maiHoa: h.maiHoa, quyNhan: h.quyNhan || '', hdName: h.hoangDaoName, lv: GTV_qua_(viec, h.lvdt, h.isLvdtGood), mai: !!h.isMaiHoaGood, hd: h.hoangDaoType === 'Hoàng Đạo' && !h.tuMenhDem, qn: !!h.quyNhan };
-  GTV_tieuChuan_(viec, [x], function () { return true; }, 5);
-  return { dat: x.pass, nho: x.pp || [], loai: fail.concat(x.kieng), sau: x.pass && GTV_co_(GTV.sauLv, viec, GTV_lvTen_(x.lvdt)) ? 'kém hợp ' + GTV.ten[viec] : '' };
+  GTV_tieuChuan_(viec, [x], function () { return true; }, 10);
+  return x;
 }
-return { xet: xet, viec: GTV.v.map(function (v) { return [v, GTV.ten[v]]; }) };
+function xet(viec, h) {                                          // trả { dat, nho, loai, sau, lv, sao }; lv: ô Lạc Việt có sao; sao: số sao của giờ như bot
+  var x = gio(viec, h), lv = !!(x.lv || x.lvs);
+  return { dat: x.pass, nho: x.pp || [], loai: x.fail.concat(x.kieng), sau: x.pass && GTV_co_(GTV.sauLv, viec, GTV_lvTen_(x.lvdt)) ? 'kém hợp ' + GTV.ten[viec] : '', lv: lv, sao: (lv ? 1 : 0) + (x.mai ? 1 : 0) + (x.hd ? 1 : 0) + (x.qn ? 1 : 0) };
+}
+function saoLv(viec, h) { return viec ? xet(viec, h).lv : !!h.isLvdtGood; }   // chưa chọn việc thì sao như trước
+return { xet: xet, saoLv: saoLv, viec: GTV.v.map(function (v) { return [v, GTV.ten[v]]; }) };
 })();
