@@ -1,4 +1,4 @@
-/* Chọn giờ theo việc: tách từ bot xem ngày 1.34.0, chế độ Tiêu chuẩn. Bot đổi luật thì phải dựng lại tệp này.
+/* Chọn giờ theo việc: tách từ bot xem ngày 1.34.0, chế độ Tiêu chuẩn (bot 1.35.0 giữ nguyên luật này). Bot đổi luật thì phải dựng lại tệp này.
    Nguồn: Từ kinh nghiệm và kiến thức riêng của Thầy; quẻ Lạc Việt theo Lạc Việt Độn Toán, Nguyễn Vũ Tuấn Anh (Thiên Sứ). */
 var GioTheoViec = (function () {
 var GTV = {

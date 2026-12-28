@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Ngày Tốt Xấu">
-    <!-- Số phiên bản: chỉ sửa ở dòng dưới. content = bản web (trùng số bộ nhớ đệm trong sw.js: 1.16.2 là v16-2), data-bot = bản bot có cùng luật giờ -->
-    <meta name="version" content="1.16.2" data-bot="1.34.0">
+    <!-- Số phiên bản: chỉ sửa ở dòng dưới. content = bản web (trùng số bộ nhớ đệm trong sw.js: 1.16.3 là v16-3), data-bot = bản bot có cùng luật giờ -->
+    <meta name="version" content="1.16.3" data-bot="1.35.0">
     <title>XEM NGÀY TỐT XẤU - TIEN.TQN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,6 +330,8 @@
            PRINT / PDF
         ══════════════════════════════════════ */
         @media print {
+            /* 1.16.3: ấn Dương Minh nhỏ, mờ ở lề dưới mỗi trang in (Chrome từ bản 131). Trình duyệt không đọc được thì bỏ qua. */
+            @page { margin-bottom: 14mm; @bottom-right { content: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQwIDQwIDkyMCA5MjAiIHdpZHRoPSIyNyIgaGVpZ2h0PSIyNyI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTFhNmE1Ij48cGF0aCBzdHJva2Utd2lkdGg9IjU4IiBkPSJNNzIgNzJIOTI4VjkyOEg3MloiLz48cGF0aCBzdHJva2Utd2lkdGg9IjMwIiBkPSJNMTgyIDE4MCBWNTAzTTE4MiAxOTUgSDIzMiBMMjYyIDIyOSBWNDU0IEwyMzIgNDg4IEgxODJNMzEwIDIwOSBWNDI1IEgzNzYgVjIwOU0zNzYgMjM3IEg0MTEgVjE4ME00NjAgMjM3IEg1MjYgVjQyNSBINDYwIFYyMjJNNTI2IDIzNyBINTYxIFYxODBNNjE0IDQ0MCBWMTk1IEg2OTAgVjQ0ME04MzMgMTk1IEg3MzggVjQyNSBIODE4TTc3NiAzMTMgSDgxOCBWNDg4IEgzMTJNMTgyIDU2OCBWODE4IEg0NDZNMTY3IDU2OCBIMzQyIFY3NzBNMjYyIDU2OCBWNzM1TTQxNCA1NTMgVjc3ME00ODYgNzcwIFY1NjggSDYxNiBWNzcwTTY4OCA1NTMgVjc3ME02ODggNjYxIEg4MThNODE4IDU1MyBWODE4IEg1MDYiLz48L2c+PC9zdmc+"); vertical-align: top; text-align: right; padding: 1.5mm 6pt 0 0; } }
             body > * { display:none !important; }
             #export-modal {
                 display:block !important; position:static !important; transform:none !important;
@@ -701,9 +703,9 @@
             alt="Ấn triện TIEN.TQN"
             style="width:96px; height:96px; object-fit:contain; border-radius:4px; display:block; margin-bottom:8px;"
             onerror="this.style.display='none'">
-        <!-- YC2: cùng màu chữ (Đỏ cherry), cùng font chữ cho TIEN.TQN và Hiệu Dương Minh -->
-        <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:16px; color:var(--primary); letter-spacing:2px; text-align:left; line-height:1.2;">TIEN.TQN</div>
-        <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:16px; color:var(--primary); letter-spacing:1px; text-align:left; line-height:1.2; margin-top:2px;">Hiệu Dương Minh</div>
+        <!-- YC2: cùng màu chữ (đỏ của ấn), cùng font chữ cho TIEN.TQN và Hiệu Dương Minh -->
+        <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:16px; color:#b3201e; letter-spacing:2px; text-align:left; line-height:1.2;">TIEN.TQN</div>
+        <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:16px; color:#b3201e; letter-spacing:1px; text-align:left; line-height:1.2; margin-top:2px;">Hiệu Dương Minh</div>
     </div>
     <div style="margin-top:12px; text-align:center;">
         <button class="btn-main export-print-btn" onclick="exportPrint()">In / Lưu PDF kết quả</button>
